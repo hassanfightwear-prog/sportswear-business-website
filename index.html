@@ -3,21 +3,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Huma Sports | Custom Sportswear Manufacturer</title>
-  <meta name="description" content="Huma Sports manufactures custom wrestling singlets, tracksuits, sports uniforms and sportswear. Contact us for custom designs and team orders.">
+  <title>Huma Sports | Custom Sportswear & Team Uniforms</title>
+  <meta name="description" content="Shop wrestling singlets, tracksuits and sports uniforms from Huma Sports. Order standard sportswear or request a custom design quotation.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#111111">
 
   <style>
     :root {
       --black: #101010;
-      --dark: #191919;
+      --panel: #191919;
       --red: #e52332;
       --white: #ffffff;
       --muted: #bcbcbc;
-      --line: #343434;
+      --line: #363636;
     }
 
     * { box-sizing: border-box; }
@@ -26,196 +26,169 @@
       margin: 0;
       background: var(--black);
       color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
+      font: 16px/1.6 Arial, Helvetica, sans-serif;
     }
     a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
     button, input, select, textarea { font: inherit; }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
+    button { cursor: pointer; }
+    .container { width: min(1120px, 92%); margin: auto; }
     .topbar {
-      padding: 9px 0;
+      padding: 8px 12px;
       background: var(--red);
       text-align: center;
       font-size: 12px;
       font-weight: bold;
       letter-spacing: 1px;
     }
-
     header {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(16, 16, 16, .97);
+      background: #101010f5;
       border-bottom: 1px solid var(--line);
     }
     .nav {
-      min-height: 78px;
+      min-height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 22px;
+      gap: 18px;
     }
-    .logo {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      white-space: nowrap;
-    }
+    .logo { font-size: 25px; font-weight: 900; white-space: nowrap; }
     .logo span { color: var(--red); }
-    nav { display: flex; gap: 23px; flex-wrap: wrap; }
-    nav a { color: #e1e1e1; font-size: 14px; }
-    nav a:hover { color: var(--red); }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { font-size: 14px; }
+    nav a:hover, .text-link:hover { color: #ff6671; }
 
     .button {
       display: inline-flex;
-      justify-content: center;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      padding: 12px 17px;
       border: 1px solid var(--red);
       border-radius: 4px;
       background: var(--red);
       color: white;
-      padding: 13px 20px;
       font-weight: bold;
-      cursor: pointer;
-      transition: .2s;
+      text-align: center;
     }
-    .button:hover { background: #bd1725; border-color: #bd1725; }
+    .button:hover { background: #bd1725; }
     .button-outline { background: transparent; }
     .button-outline:hover { background: var(--red); }
-
-    .hero {
-      min-height: 570px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, #101010 4%, #101010ee 42%, #10101070 100%),
-        url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=85")
-        center/cover no-repeat;
-    }
-    .hero-content { max-width: 660px; padding: 75px 0; }
+    .button-small { padding: 8px 12px; font-size: 13px; }
     .eyebrow {
-      color: #ff5360;
+      color: #ff626d;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: bold;
       letter-spacing: 3px;
       text-transform: uppercase;
     }
+
+    .hero {
+      padding: 90px 0;
+      min-height: 420px;
+      background:
+        linear-gradient(90deg, #101010 5%, #101010e8 65%, #10101099),
+        url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1600&q=80")
+        center/cover no-repeat;
+    }
+    .hero-content { max-width: 690px; }
     h1 {
-      margin: 17px 0;
-      font-size: clamp(43px, 7vw, 76px);
-      line-height: 1.03;
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.04;
+      margin: 16px 0;
       letter-spacing: -2px;
     }
     h1 span { color: var(--red); }
-    .hero p { max-width: 550px; color: #d0d0d0; font-size: 17px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .hero p { max-width: 560px; color: #ddd; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
 
-    .trust-row {
+    .section { padding: 65px 0; }
+    .heading { margin-bottom: 28px; }
+    .heading h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; margin: 8px 0; }
+    .heading p, .muted { color: var(--muted); }
+
+    .product-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: 1px solid var(--line);
-      background: #151515;
-    }
-    .trust-item {
-      padding: 23px 10px;
-      text-align: center;
-      border-right: 1px solid var(--line);
-    }
-    .trust-item:last-child { border: 0; }
-    .trust-item strong { display: block; font-size: 14px; }
-    .trust-item span { color: var(--muted); font-size: 12px; }
-
-    section.content-section { padding: 78px 0; }
-    .section-heading { margin-bottom: 32px; }
-    .section-heading h2 {
-      font-size: clamp(29px, 4vw, 42px);
-      margin: 7px 0;
-      line-height: 1.15;
-    }
-    .section-heading p { color: var(--muted); margin: 8px 0 0; }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
     .product {
       overflow: hidden;
-      background: var(--dark);
+      background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 7px;
-      transition: transform .2s, border-color .2s;
     }
-    .product:hover { transform: translateY(-4px); border-color: var(--red); }
-    .product img { width: 100%; height: 210px; object-fit: cover; background: #292929; }
-    .product-info { padding: 19px; }
-    .product-info h3 { margin: 0 0 8px; font-size: 18px; }
-    .product-info p { min-height: 66px; margin: 0 0 15px; color: var(--muted); font-size: 13px; }
-    .text-link { color: #ff5965; font-size: 13px; font-weight: bold; }
+    .product img {
+      display: block;
+      width: 100%;
+      height: 245px;
+      object-fit: cover;
+      background: #252525;
+    }
+    .product-body { padding: 18px; }
+    .product h3 { margin: 0 0 5px; font-size: 20px; }
+    .product p { color: var(--muted); font-size: 14px; min-height: 44px; }
+    .price { font-size: 25px; font-weight: 800; margin: 12px 0; }
+    .price small { color: var(--muted); font-size: 12px; font-weight: normal; }
+    .product-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .product-actions button { flex: 1; }
 
-    .custom-banner {
-      background: var(--red);
-      padding: 35px;
+    .custom-box {
+      padding: 28px;
+      border: 1px solid var(--line);
       border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-    .custom-banner h2 { margin: 0 0 8px; font-size: 28px; }
-    .custom-banner p { margin: 0; color: #fff0f0; }
-    .custom-banner .button { background: white; color: #171717; border-color: white; }
-    .custom-banner .button:hover { background: #eeeeee; }
-
-    .about-grid {
+      background: var(--panel);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 45px;
       align-items: center;
+      gap: 30px;
     }
-    .about-image {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      border-radius: 7px;
-      border: 1px solid var(--line);
-    }
-    .about-copy p { color: var(--muted); }
-    .check-list { padding: 0; list-style: none; }
-    .check-list li { margin: 12px 0; }
-    .check-list li::before { content: "✓"; color: #ff5965; font-weight: bold; margin-right: 10px; }
+    .custom-box h2 { margin-top: 7px; line-height: 1.2; }
+    .custom-box p { color: var(--muted); }
 
-    .order-section { background: #171717; }
-    .order-grid {
+    .cart-section { background: #171717; }
+    .cart-layout {
       display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      gap: 45px;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 24px;
       align-items: start;
     }
-    .order-copy p { color: var(--muted); }
-    .contact-line { margin-top: 22px; }
-    .contact-line strong { display: block; }
-    .contact-line span { color: var(--muted); font-size: 14px; }
-
-    .order-form {
-      padding: 25px;
-      background: #101010;
+    .panel {
+      background: var(--black);
       border: 1px solid var(--line);
       border-radius: 7px;
+      padding: 22px;
     }
-    .form-row {
+    .cart-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .field { margin-bottom: 16px; }
+    .cart-row:last-child { border-bottom: 0; }
+    .cart-row p { margin: 4px 0; color: var(--muted); font-size: 13px; }
+    .qty-controls { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
+    .qty-controls button {
+      width: 31px; height: 31px;
+      background: #252525; color: white;
+      border: 1px solid #555; border-radius: 4px;
+    }
+    .remove { background: none; color: #ff6873; border: 0; padding: 5px 0; font-size: 12px; }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      font-size: 21px;
+      font-weight: bold;
+    }
+    .cart-empty { color: var(--muted); padding: 20px 0; }
+    .note { color: var(--muted); font-size: 12px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 15px; }
     .field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold; }
     .field input, .field select, .field textarea {
       width: 100%;
@@ -225,61 +198,38 @@
       border: 1px solid #414141;
       border-radius: 4px;
     }
+    .field textarea { min-height: 100px; resize: vertical; }
     .field input:focus, .field select:focus, .field textarea:focus {
       outline: 1px solid var(--red);
       border-color: var(--red);
     }
-    .field textarea { min-height: 100px; resize: vertical; }
-    .order-form .button { width: 100%; }
-    .form-note { color: var(--muted); font-size: 12px; margin-bottom: 0; }
+    .full-width { grid-column: 1 / -1; }
+    .form-button { width: 100%; }
 
-    footer { padding: 35px 0 20px; border-top: 1px solid var(--line); }
-    .footer-main {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 30px;
-      flex-wrap: wrap;
+    footer { border-top: 1px solid var(--line); padding: 30px 0; }
+    .footer-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 18px;
     }
-    .footer-main p { color: var(--muted); max-width: 390px; font-size: 13px; }
-    .footer-links { display: flex; gap: 17px; flex-wrap: wrap; font-size: 13px; }
-    .copyright {
-      border-top: 1px solid var(--line);
-      margin-top: 25px;
-      padding-top: 18px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
+    footer p { color: var(--muted); font-size: 13px; }
     .whatsapp-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 20;
-      border-radius: 50px;
-      box-shadow: 0 4px 20px #0008;
+      position: fixed; right: 18px; bottom: 18px; z-index: 20;
+      border-radius: 40px; box-shadow: 0 4px 20px #0008;
     }
 
-    @media (max-width: 900px) {
-      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .order-grid { grid-template-columns: 1fr; }
+    @media (max-width: 800px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cart-layout { grid-template-columns: 1fr; }
+      .nav { flex-wrap: wrap; padding: 15px 0; }
+      nav { order: 3; width: 100%; }
     }
-    @media (max-width: 650px) {
-      .nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
-      nav { gap: 14px; }
-      .nav > .button { display: none; }
-      .hero { min-height: 500px; background-position: 60% center; }
-      .hero-content { padding: 60px 0; }
-      .trust-row { grid-template-columns: 1fr; }
-      .trust-item { border-right: 0; border-bottom: 1px solid var(--line); }
-      section.content-section { padding: 55px 0; }
-      .products { grid-template-columns: 1fr; }
-      .product img { height: 250px; }
-      .custom-banner, .about-grid { grid-template-columns: 1fr; display: grid; }
-      .custom-banner { padding: 25px; }
-      .about-image { height: 260px; }
-      .form-row { grid-template-columns: 1fr; gap: 0; }
-      .order-form { padding: 18px; }
+    @media (max-width: 520px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product img { height: 260px; }
+      .custom-box, .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: auto; }
+      .hero { padding: 65px 0; }
+      .panel { padding: 16px; }
       h1 { letter-spacing: -1px; }
     }
   </style>
@@ -294,277 +244,432 @@
       <nav aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#products">Products</a>
-        <a href="#about">About Us</a>
-        <a href="#order">Custom Orders</a>
+        <a href="#custom">Custom Designs</a>
+        <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="button" href="#order">GET A QUOTE</a>
+      <a class="button button-small" href="#products">SHOP NOW</a>
     </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">Sportswear Manufacturing</div>
-          <h1>YOUR TEAM.<br>YOUR STYLE.<br><span>YOUR SPORTSWEAR.</span></h1>
-          <p>
-            Welcome to Huma Sports. We make custom wrestling singlets,
-            tracksuits, sports uniforms and sportswear designed around
-            your team's identity.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="#products">EXPLORE PRODUCTS ↘</a>
-            <a class="button button-outline" href="#order">REQUEST A QUOTE</a>
-          </div>
+      <div class="container hero-content">
+        <div class="eyebrow">Sportswear Manufacturing</div>
+        <h1>YOUR TEAM.<br>YOUR STYLE.<br><span>YOUR SPORTSWEAR.</span></h1>
+        <p>
+          Discover custom wrestling singlets, tracksuits, sports uniforms
+          and other sportswear from Huma Sports.
+        </p>
+        <div class="actions">
+          <a class="button" href="#products">SHOP PRODUCTS ↓</a>
+          <a class="button button-outline" href="#custom">CUSTOM QUOTE</a>
         </div>
       </div>
     </section>
 
-    <div class="trust-row">
-      <div class="trust-item">
-        <strong>CUSTOM DESIGNS</strong>
-        <span>Your colours and branding</span>
-      </div>
-      <div class="trust-item">
-        <strong>TEAM & CLUB ORDERS</strong>
-        <span>Discuss your order requirements</span>
-      </div>
-      <div class="trust-item">
-        <strong>DIRECT CONTACT</strong>
-        <span>Speak to us about your project</span>
-      </div>
-    </div>
-
-    <section class="content-section" id="products">
+    <section class="section" id="products">
       <div class="container">
-        <div class="section-heading">
+        <div class="heading">
           <div class="eyebrow">OUR COLLECTION</div>
-          <h2>Sportswear For Every Challenge</h2>
-          <p>Choose a product to enquire about a custom design or order.</p>
+          <h2>Shop Sportswear</h2>
+          <p>Prices are in US dollars per item. Shipping and other charges, if applicable, are confirmed separately.</p>
         </div>
 
-        <div class="products">
+        <div class="product-grid">
           <article class="product">
             <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80"
-                 alt="Athletic training and competition" loading="lazy">
-            <div class="product-info">
+                 alt="Athletic training" loading="lazy">
+            <div class="product-body">
               <h3>Wrestling Singlets</h3>
-              <p>Custom colours, graphics and team designs for wrestling.</p>
-              <a class="text-link product-order" data-product="Wrestling Singlets" href="#order">ENQUIRE NOW →</a>
+              <p>Standard singlets for training and competition.</p>
+              <div class="price">$20.00 <small>/ item</small></div>
+              <div class="product-actions">
+                <button class="button add-cart" data-id="singlet">ADD TO CART</button>
+                <button class="button button-outline quote-product" data-product="Wrestling Singlets">CUSTOM</button>
+              </div>
             </div>
           </article>
 
           <article class="product">
             <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80"
-                 alt="Athlete training in sportswear" loading="lazy">
-            <div class="product-info">
+                 alt="Athlete training" loading="lazy">
+            <div class="product-body">
               <h3>Tracksuits</h3>
-              <p>Team tracksuits with your preferred colours and branding.</p>
-              <a class="text-link product-order" data-product="Tracksuits" href="#order">ENQUIRE NOW →</a>
+              <p>Standard tracksuits for training and teamwear.</p>
+              <div class="price">$18.00 <small>/ item</small></div>
+              <div class="product-actions">
+                <button class="button add-cart" data-id="tracksuit">ADD TO CART</button>
+                <button class="button button-outline quote-product" data-product="Tracksuits">CUSTOM</button>
+              </div>
             </div>
           </article>
 
           <article class="product">
             <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=800&q=80"
-                 alt="Sports clothing collection" loading="lazy">
-            <div class="product-info">
+                 alt="Sports clothing" loading="lazy">
+            <div class="product-body">
               <h3>Sports Uniforms</h3>
-              <p>Uniforms for clubs, teams, competitions and training.</p>
-              <a class="text-link product-order" data-product="Sports Uniforms" href="#order">ENQUIRE NOW →</a>
-            </div>
-          </article>
-
-          <article class="product">
-            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80"
-                 alt="Running and fitness apparel" loading="lazy">
-            <div class="product-info">
-              <h3>Other Sportswear</h3>
-              <p>Tell us what type of sportswear or custom apparel you need.</p>
-              <a class="text-link product-order" data-product="Other Sportswear" href="#order">ENQUIRE NOW →</a>
+              <p>Standard sports uniforms for clubs and teams.</p>
+              <div class="price">$18.00 <small>/ item</small></div>
+              <div class="product-actions">
+                <button class="button add-cart" data-id="uniform">ADD TO CART</button>
+                <button class="button button-outline quote-product" data-product="Sports Uniforms">CUSTOM</button>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="content-section">
+    <section class="section" id="custom">
       <div class="container">
-        <div class="custom-banner">
+        <div class="custom-box">
           <div>
-            <h2>Have Your Own Design?</h2>
-            <p>Share your design, colours, sizes and quantity with Huma Sports.</p>
+            <div class="eyebrow">MADE FOR YOUR DESIGN</div>
+            <h2>Need a Special Design?</h2>
+            <p>Request a custom quotation for special graphics, logos, colours, fabrics or bulk requirements. Final pricing will be confirmed by Huma Sports.</p>
           </div>
-          <a class="button" href="#order">START YOUR ENQUIRY →</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section" id="about">
-      <div class="container about-grid">
-        <img class="about-image"
-             src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=85"
-             alt="Athlete preparing for training" loading="lazy">
-        <div class="about-copy">
-          <div class="eyebrow">ABOUT HUMA SPORTS</div>
-          <h2>Sportswear Built Around Your Vision</h2>
-          <p>
-            Huma Sports works with customers looking for custom sportswear
-            and team apparel. We welcome enquiries for wrestling singlets,
-            tracksuits, sports uniforms and other sportswear.
-          </p>
-          <ul class="check-list">
-            <li>Discuss custom colours and designs</li>
-            <li>Ask about sizes and quantities</li>
-            <li>Enquire about team or club apparel</li>
-            <li>Contact us directly to discuss your requirements</li>
-          </ul>
-          <a class="button" href="#order">TELL US WHAT YOU NEED</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="content-section order-section" id="order">
-      <div class="container order-grid">
-        <div class="order-copy">
-          <div class="eyebrow">CUSTOM ORDERS</div>
-          <h2>Let's Discuss Your Next Order</h2>
-          <p>
-            Complete this enquiry form to prepare a message for our
-            WhatsApp contact. Include the product, quantity, sizes and
-            any design details you already know.
-          </p>
-          <div class="contact-line">
-            <strong>Huma Sports</strong>
-            <span>Custom sportswear and team apparel</span>
-          </div>
-          <div class="contact-line">
-            <strong>WhatsApp</strong>
-            <span>+92 321 5013350</span>
-          </div>
-        </div>
-
-        <form class="order-form" id="orderForm">
-          <div class="form-row">
+          <form id="quoteForm">
             <div class="field">
-              <label for="customerName">Your name *</label>
-              <input id="customerName" name="customerName" required maxlength="80" autocomplete="name" placeholder="Enter your name">
+              <label for="quoteName">Your name *</label>
+              <input id="quoteName" required maxlength="80" placeholder="Your name">
             </div>
             <div class="field">
-              <label for="product">Product *</label>
-              <select id="product" name="product" required>
-                <option value="">Choose a product</option>
+              <label for="quoteProduct">Product *</label>
+              <select id="quoteProduct" required>
+                <option value="">Select product</option>
                 <option>Wrestling Singlets</option>
                 <option>Tracksuits</option>
                 <option>Sports Uniforms</option>
                 <option>Other Sportswear</option>
               </select>
             </div>
-          </div>
-
-          <div class="form-row">
             <div class="field">
-              <label for="quantity">Quantity</label>
-              <input id="quantity" name="quantity" type="number" min="1" max="100000" placeholder="e.g. 25">
+              <label for="quoteQuantity">Approximate quantity</label>
+              <input id="quoteQuantity" type="number" min="1" max="100000" placeholder="e.g. 30">
             </div>
             <div class="field">
-              <label for="sizes">Sizes needed</label>
-              <input id="sizes" name="sizes" maxlength="120" placeholder="e.g. S, M, L, XL">
+              <label for="quoteDetails">Design requirements *</label>
+              <textarea id="quoteDetails" required maxlength="1500" placeholder="Colours, logo, sizes, fabric and other details"></textarea>
             </div>
-          </div>
-
-          <div class="field">
-            <label for="design">Design and order details</label>
-            <textarea id="design" name="design" maxlength="1500" placeholder="Colours, logo, design, delivery questions..."></textarea>
-          </div>
-
-          <button class="button" type="submit">CONTINUE TO WHATSAPP →</button>
-          <p class="form-note">
-            This form prepares a WhatsApp message. It does not take payment
-            or save an order on this website.
-          </p>
-        </form>
+            <button class="button form-button" type="submit">REQUEST WHATSAPP QUOTE →</button>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section class="content-section" id="contact">
+    <section class="section cart-section" id="cart">
+      <div class="container">
+        <div class="heading">
+          <div class="eyebrow">YOUR SELECTION</div>
+          <h2>Shopping Cart</h2>
+          <p>Review your standard products before preparing your order on WhatsApp.</p>
+        </div>
+
+        <div class="cart-layout">
+          <div class="panel">
+            <h3>Cart Items</h3>
+            <div id="cartItems" aria-live="polite">
+              <p class="cart-empty">Your cart is empty. Add a product to get started.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Order Summary</h3>
+            <div id="cartSummary">
+              <p class="muted">No products selected.</p>
+            </div>
+            <div class="cart-total">
+              <span>Subtotal</span>
+              <span id="cartTotal">$0.00</span>
+            </div>
+            <p class="note">Shipping, taxes and final availability are not included. Confirm them with Huma Sports before paying.</p>
+            <div class="field" style="margin-top:18px">
+              <label for="buyerName">Your name *</label>
+              <input id="buyerName" maxlength="80" autocomplete="name" placeholder="Enter your name">
+            </div>
+            <div class="field">
+              <label for="buyerCountry">Country / delivery location</label>
+              <input id="buyerCountry" maxlength="100" autocomplete="country-name" placeholder="Your country or city">
+            </div>
+            <button class="button form-button" id="checkoutButton" type="button">CONTINUE ORDER ON WHATSAPP →</button>
+            <p class="note">This prepares an order enquiry; it does not charge you or save an order on a server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
       <div class="container" style="text-align:center">
         <div class="eyebrow">CONTACT HUMA SPORTS</div>
-        <h2>Ready to Talk About Your Design?</h2>
-        <p style="color:#bcbcbc">Contact us directly to discuss your sportswear requirements.</p>
-        <a class="button" href="https://wa.me/923215013350" target="_blank" rel="noopener noreferrer">
-          CHAT WITH US ON WHATSAPP
-        </a>
+        <h2>Let's Make Your Sportswear</h2>
+        <p class="muted">Contact us to discuss products, bulk orders and custom designs.</p>
+        <a class="button" href="https://wa.me/923215013350" target="_blank" rel="noopener noreferrer">CHAT ON WHATSAPP</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-main">
-        <div>
-          <a class="logo" href="#home">HUMA <span>SPORTS.</span></a>
-          <p>Custom wrestling singlets, tracksuits, sports uniforms and sportswear for your team and brand.</p>
-        </div>
-        <div class="footer-links">
-          <a href="#home">Home</a>
-          <a href="#products">Products</a>
-          <a href="#about">About</a>
-          <a href="#order">Custom Orders</a>
-          <a href="#contact">Contact</a>
-        </div>
+    <div class="container footer-row">
+      <div>
+        <a class="logo" href="#home">HUMA <span>SPORTS.</span></a>
+        <p>Custom sportswear and team apparel.</p>
       </div>
-      <div class="copyright">
-        © <span id="year"></span> Huma Sports. All rights reserved.
-      </div>
+      <p>© <span id="year"></span> Huma Sports. All rights reserved.</p>
     </div>
   </footer>
 
-  <a class="button whatsapp-float"
-     href="https://wa.me/923215013350"
-     target="_blank" rel="noopener noreferrer"
-     aria-label="Contact Huma Sports on WhatsApp">WHATSAPP</a>
+  <a class="button whatsapp-float" href="https://wa.me/923215013350"
+     target="_blank" rel="noopener noreferrer">WHATSAPP</a>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    "use strict";
 
-    document.querySelectorAll(".product-order").forEach(function (link) {
-      link.addEventListener("click", function () {
-        document.getElementById("product").value =
-          link.getAttribute("data-product");
-      });
-    });
+    const WHATSAPP_NUMBER = "923215013350";
 
-    document.getElementById("orderForm").addEventListener("submit", function (event) {
-      event.preventDefault();
+    const PRODUCTS = {
+      singlet: { name: "Wrestling Singlets", price: 20 },
+      tracksuit: { name: "Tracksuits", price: 18 },
+      uniform: { name: "Sports Uniforms", price: 18 }
+    };
 
-      const name = document.getElementById("customerName").value.trim();
-      const product = document.getElementById("product").value;
-      const quantity = document.getElementById("quantity").value.trim();
-      const sizes = document.getElementById("sizes").value.trim();
-      const design = document.getElementById("design").value.trim();
+    const money = amount => new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    }).format(amount);
 
-      if (!name || !product) {
-        alert("Please enter your name and select a product.");
+    let cart = {};
+
+    try {
+      const savedCart = JSON.parse(localStorage.getItem("humaSportsCart") || "{}");
+      if (savedCart && typeof savedCart === "object" && !Array.isArray(savedCart)) {
+        Object.keys(PRODUCTS).forEach(id => {
+          const qty = Number(savedCart[id]);
+          if (Number.isInteger(qty) && qty > 0 && qty <= 1000) {
+            cart[id] = qty;
+          }
+        });
+      }
+    } catch (error) {
+      cart = {};
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("humaSportsCart", JSON.stringify(cart));
+      } catch (error) {
+        // The cart still works until this page is closed if storage is unavailable.
+      }
+    }
+
+    function cartCount() {
+      return Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+    }
+
+    function cartSubtotal() {
+      return Object.entries(cart).reduce((sum, [id, qty]) => {
+        return sum + PRODUCTS[id].price * qty;
+      }, 0);
+    }
+
+    function renderCart() {
+      const items = document.getElementById("cartItems");
+      const summary = document.getElementById("cartSummary");
+      const entries = Object.entries(cart).filter(([id, qty]) =>
+        PRODUCTS[id] && qty > 0
+      );
+
+      document.getElementById("cartCount").textContent = cartCount();
+      document.getElementById("cartTotal").textContent = money(cartSubtotal());
+
+      if (!entries.length) {
+        items.innerHTML = '<p class="cart-empty">Your cart is empty. Add a product to get started.</p>';
+        summary.innerHTML = '<p class="muted">No products selected.</p>';
         return;
       }
 
-      const message = [
-        "Hello Huma Sports! I would like to enquire about a custom order.",
+      items.replaceChildren();
+
+      entries.forEach(([id, qty]) => {
+        const product = PRODUCTS[id];
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = product.name;
+
+        const details = document.createElement("p");
+        details.textContent = money(product.price) + " each · " + money(product.price * qty);
+
+        const controls = document.createElement("div");
+        controls.className = "qty-controls";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", "Decrease " + product.name + " quantity");
+        minus.addEventListener("click", () => changeQuantity(id, -1));
+
+        const quantity = document.createElement("span");
+        quantity.textContent = qty;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", "Increase " + product.name + " quantity");
+        plus.disabled = qty >= 1000;
+        plus.addEventListener("click", () => changeQuantity(id, 1));
+
+        controls.append(minus, quantity, plus);
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "remove";
+        remove.textContent = "Remove item";
+        remove.addEventListener("click", () => {
+          delete cart[id];
+          saveCart();
+          renderCart();
+        });
+
+        info.append(title, details, controls, remove);
+
+        const lineTotal = document.createElement("strong");
+        lineTotal.textContent = money(product.price * qty);
+
+        row.append(info, lineTotal);
+        items.append(row);
+      });
+
+      summary.replaceChildren();
+      entries.forEach(([id, qty]) => {
+        const line = document.createElement("p");
+        line.style.display = "flex";
+        line.style.justifyContent = "space-between";
+        line.style.gap = "10px";
+
+        const name = document.createElement("span");
+        name.textContent = PRODUCTS[id].name + " × " + qty;
+
+        const amount = document.createElement("strong");
+        amount.textContent = money(PRODUCTS[id].price * qty);
+
+        line.append(name, amount);
+        summary.append(line);
+      });
+    }
+
+    function changeQuantity(id, amount) {
+      const next = (cart[id] || 0) + amount;
+
+      if (next <= 0) {
+        delete cart[id];
+      } else if (next <= 1000) {
+        cart[id] = next;
+      }
+
+      saveCart();
+      renderCart();
+    }
+
+    document.querySelectorAll(".add-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const id = button.dataset.id;
+        if (!PRODUCTS[id]) return;
+
+        if ((cart[id] || 0) >= 1000) {
+          alert("Maximum quantity per product is 1000.");
+          return;
+        }
+
+        changeQuantity(id, 1);
+        document.getElementById("cart").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".quote-product").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById("quoteProduct").value = button.dataset.product;
+        document.getElementById("custom").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    function openWhatsApp(message) {
+      const url = "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("checkoutButton").addEventListener("click", () => {
+      if (cartCount() === 0) {
+        alert("Please add at least one product to your cart first.");
+        return;
+      }
+
+      const buyerName = document.getElementById("buyerName").value.trim();
+      const buyerCountry = document.getElementById("buyerCountry").value.trim();
+
+      if (!buyerName) {
+        alert("Please enter your name before continuing.");
+        document.getElementById("buyerName").focus();
+        return;
+      }
+
+      const lines = [
+        "Hello Huma Sports! I would like to enquire about this order.",
+        "",
+        "Customer: " + buyerName,
+        "Delivery location: " + (buyerCountry || "Not specified"),
+        "",
+        "PRODUCTS:"
+      ];
+
+      Object.entries(cart).forEach(([id, qty]) => {
+        lines.push(
+          PRODUCTS[id].name + " × " + qty +
+          " = " + money(PRODUCTS[id].price * qty)
+        );
+      });
+
+      lines.push(
+        "",
+        "Subtotal: " + money(cartSubtotal()),
+        "Shipping/taxes: To be confirmed",
+        "Please confirm availability, final total and payment options."
+      );
+
+      openWhatsApp(lines.join("\n"));
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = document.getElementById("quoteName").value.trim();
+      const product = document.getElementById("quoteProduct").value;
+      const quantity = document.getElementById("quoteQuantity").value.trim();
+      const details = document.getElementById("quoteDetails").value.trim();
+
+      if (!name || !product || !details) {
+        alert("Please complete your name, product and design requirements.");
+        return;
+      }
+
+      openWhatsApp([
+        "Hello Huma Sports! I would like a custom design quotation.",
         "",
         "Name: " + name,
         "Product: " + product,
         "Quantity: " + (quantity || "Not specified"),
-        "Sizes: " + (sizes || "Not specified"),
-        "Design/details: " + (design || "Not specified")
-      ].join("\n");
-
-      window.open(
-        "https://wa.me/923215013350?text=" + encodeURIComponent(message),
-        "_blank",
-        "noopener,noreferrer"
-      );
+        "Design requirements: " + details,
+        "",
+        "Please confirm the quotation and production details."
+      ].join("\n"));
     });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderCart();
   </script>
 </body>
 </html>
