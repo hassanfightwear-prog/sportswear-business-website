@@ -4,182 +4,566 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Custom sportswear manufacturing, wrestling singlets, team uniforms and training apparel. Contact us for custom orders.">
-  <title>Sportswear Pro | Custom Sportswear Manufacturer</title>
+
+  <title>Huma Sports | Custom Sportswear Manufacturer</title>
+  <meta name="description" content="Huma Sports manufactures custom wrestling singlets, tracksuits, sports uniforms and sportswear. Contact us for custom designs and team orders.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#111111">
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #0b0d12;
-      --panel: #141821;
-      --text: #f7f8fb;
-      --muted: #aab2c0;
-      --accent: #d7ff3f;
+      --black: #101010;
+      --dark: #191919;
+      --red: #e52332;
+      --white: #ffffff;
+      --muted: #bcbcbc;
+      --line: #343434;
     }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
+      margin: 0;
+      background: var(--black);
+      color: var(--white);
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       line-height: 1.6;
     }
     a { color: inherit; text-decoration: none; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 7%;
-      border-bottom: 1px solid #292e38;
-      gap: 16px;
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
     }
-    .logo { font-size: 23px; font-weight: 900; }
-    .logo span { color: var(--accent); }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
-    nav a { color: var(--muted); font-size: 14px; }
+
+    .topbar {
+      padding: 9px 0;
+      background: var(--red);
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(16, 16, 16, .97);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--red); }
+    nav { display: flex; gap: 23px; flex-wrap: wrap; }
+    nav a { color: #e1e1e1; font-size: 14px; }
+    nav a:hover { color: var(--red); }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--red);
+      border-radius: 4px;
+      background: var(--red);
+      color: white;
+      padding: 13px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .button:hover { background: #bd1725; border-color: #bd1725; }
+    .button-outline { background: transparent; }
+    .button-outline:hover { background: var(--red); }
+
     .hero {
-      padding: 90px 7%;
-      min-height: 440px;
+      min-height: 570px;
       display: flex;
       align-items: center;
       background:
-        linear-gradient(90deg, #0b0d12 12%, #0b0d12df 58%, #0b0d1240),
+        linear-gradient(90deg, #101010 4%, #101010ee 42%, #10101070 100%),
         url("https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
+        center/cover no-repeat;
     }
-    .hero-content { max-width: 650px; }
-    .tag { color: var(--accent); font-size: 12px; font-weight: bold; letter-spacing: 3px; }
-    h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.05; margin: 18px 0; }
-    h1 span { color: var(--accent); }
-    .hero p { color: var(--muted); max-width: 510px; margin-bottom: 28px; }
-    .btn {
-      display: inline-block; background: var(--accent); color: #10130a;
-      font-weight: bold; padding: 13px 21px; border-radius: 5px;
+    .hero-content { max-width: 660px; padding: 75px 0; }
+    .eyebrow {
+      color: #ff5360;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
-    .section { padding: 65px 7%; }
-    .section-heading { margin-bottom: 28px; }
-    .section-heading h2 { font-size: 32px; }
-    .section-heading p { color: var(--muted); }
+    h1 {
+      margin: 17px 0;
+      font-size: clamp(43px, 7vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -2px;
+    }
+    h1 span { color: var(--red); }
+    .hero p { max-width: 550px; color: #d0d0d0; font-size: 17px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: #151515;
+    }
+    .trust-item {
+      padding: 23px 10px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .trust-item:last-child { border: 0; }
+    .trust-item strong { display: block; font-size: 14px; }
+    .trust-item span { color: var(--muted); font-size: 12px; }
+
+    section.content-section { padding: 78px 0; }
+    .section-heading { margin-bottom: 32px; }
+    .section-heading h2 {
+      font-size: clamp(29px, 4vw, 42px);
+      margin: 7px 0;
+      line-height: 1.15;
+    }
+    .section-heading p { color: var(--muted); margin: 8px 0 0; }
+
     .products {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
     }
     .product {
-      background: var(--panel); border: 1px solid #292e38;
-      border-radius: 10px; overflow: hidden;
+      overflow: hidden;
+      background: var(--dark);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      transition: transform .2s, border-color .2s;
     }
-    .product img { display: block; width: 100%; height: 220px; object-fit: cover; }
+    .product:hover { transform: translateY(-4px); border-color: var(--red); }
+    .product img { width: 100%; height: 210px; object-fit: cover; background: #292929; }
     .product-info { padding: 19px; }
-    .product-info p { color: var(--muted); font-size: 14px; margin: 8px 0 17px; }
-    .order-link { color: var(--accent); font-weight: bold; }
-    .about {
-      background: #11151d; display: grid;
-      grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;
+    .product-info h3 { margin: 0 0 8px; font-size: 18px; }
+    .product-info p { min-height: 66px; margin: 0 0 15px; color: var(--muted); font-size: 13px; }
+    .text-link { color: #ff5965; font-size: 13px; font-weight: bold; }
+
+    .custom-banner {
+      background: var(--red);
+      padding: 35px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
     }
-    .about p { color: var(--muted); margin-top: 12px; }
-    .contact {
-      text-align: center;
-      background: var(--accent);
-      color: #10130a;
+    .custom-banner h2 { margin: 0 0 8px; font-size: 28px; }
+    .custom-banner p { margin: 0; color: #fff0f0; }
+    .custom-banner .button { background: white; color: #171717; border-color: white; }
+    .custom-banner .button:hover { background: #eeeeee; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
     }
-    .contact p { margin: 12px 0 22px; }
-    .contact .btn { background: #10130a; color: white; }
-    footer {
-      padding: 25px 7%; text-align: center; color: var(--muted); font-size: 13px;
+    .about-image {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--line);
     }
-    @media (max-width: 700px) {
-      header { align-items: flex-start; flex-direction: column; }
-      .hero { padding-top: 65px; padding-bottom: 65px; }
-      .products, .about { grid-template-columns: 1fr; }
+    .about-copy p { color: var(--muted); }
+    .check-list { padding: 0; list-style: none; }
+    .check-list li { margin: 12px 0; }
+    .check-list li::before { content: "✓"; color: #ff5965; font-weight: bold; margin-right: 10px; }
+
+    .order-section { background: #171717; }
+    .order-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 45px;
+      align-items: start;
+    }
+    .order-copy p { color: var(--muted); }
+    .contact-line { margin-top: 22px; }
+    .contact-line strong { display: block; }
+    .contact-line span { color: var(--muted); font-size: 14px; }
+
+    .order-form {
+      padding: 25px;
+      background: #101010;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: bold; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px;
+      color: white;
+      background: #202020;
+      border: 1px solid #414141;
+      border-radius: 4px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 1px solid var(--red);
+      border-color: var(--red);
+    }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .order-form .button { width: 100%; }
+    .form-note { color: var(--muted); font-size: 12px; margin-bottom: 0; }
+
+    footer { padding: 35px 0 20px; border-top: 1px solid var(--line); }
+    .footer-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .footer-main p { color: var(--muted); max-width: 390px; font-size: 13px; }
+    .footer-links { display: flex; gap: 17px; flex-wrap: wrap; font-size: 13px; }
+    .copyright {
+      border-top: 1px solid var(--line);
+      margin-top: 25px;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px #0008;
+    }
+
+    @media (max-width: 900px) {
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .order-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .nav { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+      nav { gap: 14px; }
+      .nav > .button { display: none; }
+      .hero { min-height: 500px; background-position: 60% center; }
+      .hero-content { padding: 60px 0; }
+      .trust-row { grid-template-columns: 1fr; }
+      .trust-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      section.content-section { padding: 55px 0; }
+      .products { grid-template-columns: 1fr; }
       .product img { height: 250px; }
+      .custom-banner, .about-grid { grid-template-columns: 1fr; display: grid; }
+      .custom-banner { padding: 25px; }
+      .about-image { height: 260px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .order-form { padding: 18px; }
+      h1 { letter-spacing: -1px; }
     }
   </style>
 </head>
+
 <body>
+  <div class="topbar">CUSTOM SPORTSWEAR • TEAMWEAR • MADE FOR YOUR DESIGN</div>
+
   <header>
-    <a class="logo" href="#">SPORTSWEAR<span> PRO.</span></a>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#products">Products</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="container nav">
+      <a class="logo" href="#home">HUMA <span>SPORTS.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#order">Custom Orders</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button" href="#order">GET A QUOTE</a>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="tag">BUILT FOR YOUR TEAM</div>
-        <h1>YOUR SPORT.<br><span>YOUR DESIGN.</span></h1>
-        <p>Custom sportswear made for teams, clubs and brands.
-          Tell us your design, colours and requirements to get started.</p>
-        <a class="btn" href="#products">EXPLORE PRODUCTS ↘</a>
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Sportswear Manufacturing</div>
+          <h1>YOUR TEAM.<br>YOUR STYLE.<br><span>YOUR SPORTSWEAR.</span></h1>
+          <p>
+            Welcome to Huma Sports. We make custom wrestling singlets,
+            tracksuits, sports uniforms and sportswear designed around
+            your team's identity.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#products">EXPLORE PRODUCTS ↘</a>
+            <a class="button button-outline" href="#order">REQUEST A QUOTE</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="products">
-      <div class="section-heading">
-        <h2>Our Products</h2>
-        <p>Custom apparel for training, competition and your brand.</p>
+    <div class="trust-row">
+      <div class="trust-item">
+        <strong>CUSTOM DESIGNS</strong>
+        <span>Your colours and branding</span>
       </div>
-      <div class="products">
-        <article class="product">
-          <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80" alt="Athletic training">
-          <div class="product-info">
-            <h3>Wrestling Singlets</h3>
-            <p>Custom colours, graphics and team designs.</p>
-            <a class="order-link" href="#contact" data-product="Wrestling Singlets">Request an order →</a>
-          </div>
-        </article>
-        <article class="product">
-          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="Sports training apparel">
-          <div class="product-info">
-            <h3>Training Wear</h3>
-            <p>Comfortable apparel for training and fitness.</p>
-            <a class="order-link" href="#contact" data-product="Training Wear">Request an order →</a>
-          </div>
-        </article>
-        <article class="product">
-          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=800&q=80" alt="Clothing collection">
-          <div class="product-info">
-            <h3>Custom Team Kits</h3>
-            <p>Teamwear designed around your identity.</p>
-            <a class="order-link" href="#contact" data-product="Custom Team Kits">Request an order →</a>
-          </div>
-        </article>
+      <div class="trust-item">
+        <strong>TEAM & CLUB ORDERS</strong>
+        <span>Discuss your order requirements</span>
+      </div>
+      <div class="trust-item">
+        <strong>DIRECT CONTACT</strong>
+        <span>Speak to us about your project</span>
+      </div>
+    </div>
+
+    <section class="content-section" id="products">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">OUR COLLECTION</div>
+          <h2>Sportswear For Every Challenge</h2>
+          <p>Choose a product to enquire about a custom design or order.</p>
+        </div>
+
+        <div class="products">
+          <article class="product">
+            <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80"
+                 alt="Athletic training and competition" loading="lazy">
+            <div class="product-info">
+              <h3>Wrestling Singlets</h3>
+              <p>Custom colours, graphics and team designs for wrestling.</p>
+              <a class="text-link product-order" data-product="Wrestling Singlets" href="#order">ENQUIRE NOW →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80"
+                 alt="Athlete training in sportswear" loading="lazy">
+            <div class="product-info">
+              <h3>Tracksuits</h3>
+              <p>Team tracksuits with your preferred colours and branding.</p>
+              <a class="text-link product-order" data-product="Tracksuits" href="#order">ENQUIRE NOW →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=800&q=80"
+                 alt="Sports clothing collection" loading="lazy">
+            <div class="product-info">
+              <h3>Sports Uniforms</h3>
+              <p>Uniforms for clubs, teams, competitions and training.</p>
+              <a class="text-link product-order" data-product="Sports Uniforms" href="#order">ENQUIRE NOW →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80"
+                 alt="Running and fitness apparel" loading="lazy">
+            <div class="product-info">
+              <h3>Other Sportswear</h3>
+              <p>Tell us what type of sportswear or custom apparel you need.</p>
+              <a class="text-link product-order" data-product="Other Sportswear" href="#order">ENQUIRE NOW →</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section about" id="about">
-      <div>
-        <div class="tag">MADE FOR YOUR VISION</div>
-        <h2>From Your Idea to Your Team Kit</h2>
+    <section class="content-section">
+      <div class="container">
+        <div class="custom-banner">
+          <div>
+            <h2>Have Your Own Design?</h2>
+            <p>Share your design, colours, sizes and quantity with Huma Sports.</p>
+          </div>
+          <a class="button" href="#order">START YOUR ENQUIRY →</a>
+        </div>
       </div>
-      <p>We work with your design ideas and apparel requirements.
-        Contact us to discuss custom manufacturing, quantities,
-        sizes, colours and branding for your next order.</p>
     </section>
 
-    <section class="section contact" id="contact">
-      <h2>Ready to Place an Order?</h2>
-      <p>Contact our team on WhatsApp to discuss your custom sportswear.</p>
-      <a class="btn" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">
-        ORDER ON WHATSAPP
-      </a>
+    <section class="content-section" id="about">
+      <div class="container about-grid">
+        <img class="about-image"
+             src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=85"
+             alt="Athlete preparing for training" loading="lazy">
+        <div class="about-copy">
+          <div class="eyebrow">ABOUT HUMA SPORTS</div>
+          <h2>Sportswear Built Around Your Vision</h2>
+          <p>
+            Huma Sports works with customers looking for custom sportswear
+            and team apparel. We welcome enquiries for wrestling singlets,
+            tracksuits, sports uniforms and other sportswear.
+          </p>
+          <ul class="check-list">
+            <li>Discuss custom colours and designs</li>
+            <li>Ask about sizes and quantities</li>
+            <li>Enquire about team or club apparel</li>
+            <li>Contact us directly to discuss your requirements</li>
+          </ul>
+          <a class="button" href="#order">TELL US WHAT YOU NEED</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section order-section" id="order">
+      <div class="container order-grid">
+        <div class="order-copy">
+          <div class="eyebrow">CUSTOM ORDERS</div>
+          <h2>Let's Discuss Your Next Order</h2>
+          <p>
+            Complete this enquiry form to prepare a message for our
+            WhatsApp contact. Include the product, quantity, sizes and
+            any design details you already know.
+          </p>
+          <div class="contact-line">
+            <strong>Huma Sports</strong>
+            <span>Custom sportswear and team apparel</span>
+          </div>
+          <div class="contact-line">
+            <strong>WhatsApp</strong>
+            <span>+92 321 5013350</span>
+          </div>
+        </div>
+
+        <form class="order-form" id="orderForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="customerName">Your name *</label>
+              <input id="customerName" name="customerName" required maxlength="80" autocomplete="name" placeholder="Enter your name">
+            </div>
+            <div class="field">
+              <label for="product">Product *</label>
+              <select id="product" name="product" required>
+                <option value="">Choose a product</option>
+                <option>Wrestling Singlets</option>
+                <option>Tracksuits</option>
+                <option>Sports Uniforms</option>
+                <option>Other Sportswear</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="quantity">Quantity</label>
+              <input id="quantity" name="quantity" type="number" min="1" max="100000" placeholder="e.g. 25">
+            </div>
+            <div class="field">
+              <label for="sizes">Sizes needed</label>
+              <input id="sizes" name="sizes" maxlength="120" placeholder="e.g. S, M, L, XL">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="design">Design and order details</label>
+            <textarea id="design" name="design" maxlength="1500" placeholder="Colours, logo, design, delivery questions..."></textarea>
+          </div>
+
+          <button class="button" type="submit">CONTINUE TO WHATSAPP →</button>
+          <p class="form-note">
+            This form prepares a WhatsApp message. It does not take payment
+            or save an order on this website.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="content-section" id="contact">
+      <div class="container" style="text-align:center">
+        <div class="eyebrow">CONTACT HUMA SPORTS</div>
+        <h2>Ready to Talk About Your Design?</h2>
+        <p style="color:#bcbcbc">Contact us directly to discuss your sportswear requirements.</p>
+        <a class="button" href="https://wa.me/923215013350" target="_blank" rel="noopener noreferrer">
+          CHAT WITH US ON WHATSAPP
+        </a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>© <span id="year"></span> Sportswear Pro. All rights reserved.</p>
-    <p>Custom sportswear manufacturing and team apparel.</p>
+    <div class="container">
+      <div class="footer-main">
+        <div>
+          <a class="logo" href="#home">HUMA <span>SPORTS.</span></a>
+          <p>Custom wrestling singlets, tracksuits, sports uniforms and sportswear for your team and brand.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#order">Custom Orders</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © <span id="year"></span> Huma Sports. All rights reserved.
+      </div>
+    </div>
   </footer>
+
+  <a class="button whatsapp-float"
+     href="https://wa.me/923215013350"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Contact Huma Sports on WhatsApp">WHATSAPP</a>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    document.querySelectorAll("[data-product]").forEach(function (link) {
+    document.querySelectorAll(".product-order").forEach(function (link) {
       link.addEventListener("click", function () {
-        const product = link.getAttribute("data-product");
-        document.getElementById("whatsapp").href =
-          "https://wa.me/?text=" +
-          encodeURIComponent("Hello, I am interested in " + product + ".");
+        document.getElementById("product").value =
+          link.getAttribute("data-product");
       });
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const product = document.getElementById("product").value;
+      const quantity = document.getElementById("quantity").value.trim();
+      const sizes = document.getElementById("sizes").value.trim();
+      const design = document.getElementById("design").value.trim();
+
+      if (!name || !product) {
+        alert("Please enter your name and select a product.");
+        return;
+      }
+
+      const message = [
+        "Hello Huma Sports! I would like to enquire about a custom order.",
+        "",
+        "Name: " + name,
+        "Product: " + product,
+        "Quantity: " + (quantity || "Not specified"),
+        "Sizes: " + (sizes || "Not specified"),
+        "Design/details: " + (design || "Not specified")
+      ].join("\n");
+
+      window.open(
+        "https://wa.me/923215013350?text=" + encodeURIComponent(message),
+        "_blank",
+        "noopener,noreferrer"
+      );
     });
   </script>
 </body>
